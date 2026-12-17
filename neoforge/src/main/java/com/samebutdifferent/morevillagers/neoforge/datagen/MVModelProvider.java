@@ -1,6 +1,5 @@
 package com.samebutdifferent.morevillagers.neoforge.datagen;
 
-import com.samebutdifferent.morevillagers.MoreVillagers;
 import com.samebutdifferent.morevillagers.datagen.MVModels;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -10,7 +9,7 @@ import net.minecraft.resources.Identifier;
 
 public class MVModelProvider extends ModelProvider {
     public MVModelProvider(PackOutput output) {
-        super(output, MoreVillagers.MOD_ID);
+        super(output);
     }
 
     @Override

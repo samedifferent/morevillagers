@@ -11,7 +11,6 @@ import com.samebutdifferent.morevillagers.neoforge.platform.NeoForgePlatformHelp
 import com.samebutdifferent.morevillagers.registry.MVTradeSets;
 import com.samebutdifferent.morevillagers.registry.MVTrades;
 import com.samebutdifferent.morevillagers.neoforge.registry.MVConfigNeoForge;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -24,13 +23,14 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(MoreVillagers.MOD_ID)
 public class MoreVillagersNeoForge {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB.identifier(), MoreVillagers.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MoreVillagers.MOD_ID);
 
     public MoreVillagersNeoForge(ModContainer container) {
         MoreVillagers.init();
@@ -43,6 +43,7 @@ public class MoreVillagersNeoForge {
         NeoForgePlatformHelper.POI_TYPES.register(container.getEventBus());
         NeoForgePlatformHelper.PROFESSIONS.register(container.getEventBus());
 
+        container.getEventBus().addListener(this::gatherRegistryEntries);
         container.getEventBus().addListener(this::gatherData);
         container.getEventBus().addListener(this::gatherClientData);
 
@@ -70,22 +71,21 @@ public class MoreVillagersNeoForge {
 
     private void gatherClientData(GatherDataEvent.Client event) {
         gatherDataProviders(event);
-        event.createProvider(MVModelProvider::new);
+        event.addProvider(MVModelProvider::new);
+    }
+
+    private void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
+        event.add(Registries.TRADE_SET, MVTradeSets::bootstrap)
+            .add(Registries.VILLAGER_TRADE, MVTrades::bootstrap)
+            .add(Registries.LOOT_TABLE, MVLootTables::bootstrap)
+            .add(Registries.ADVANCEMENT, MVAdvancements::bootstrap)
+            .add(MVRecipeProvider.create());
     }
 
     private void gatherDataProviders(GatherDataEvent event) {
-        event.createWorldRegistryObjects(
-            new RegistrySetBuilder()
-            .add(Registries.TRADE_SET, MVTradeSets::bootstrap)
-            .add(Registries.VILLAGER_TRADE, MVTrades::bootstrap)
-        );
-        event.createReloadableRegistryObjects(new RegistrySetBuilder()
-            .add(Registries.LOOT_TABLE, MVLootTables::bootstrap)
-            .add(Registries.ADVANCEMENT, MVAdvancements::bootstrap)
-            .add(MVRecipeProvider.create()));
-        event.createProvider(packOutput -> new MVTradesTagsProvider(packOutput, event.getReloadableLookupProvider()));
-        event.createProvider(packOutput -> new MVTagsProviders.Blocks(packOutput, event.getWorldLookupProvider()));
-        event.createProvider(packOutput -> new MVTagsProviders.PoiTypes(packOutput, event.getWorldLookupProvider()));
-        event.createProvider(packOutput -> new MVTagsProviders.Structures(packOutput, event.getWorldLookupProvider()));
+        event.addProvider(MVTradesTagsProvider::new);
+        event.addProvider(MVTagsProviders.Blocks::new);
+        event.addProvider(MVTagsProviders.PoiTypes::new);
+        event.addProvider(MVTagsProviders.Structures::new);
     }
 }

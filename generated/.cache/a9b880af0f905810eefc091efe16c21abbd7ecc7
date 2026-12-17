@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	More Villagers/Tags for minecraft:worldgen/structure
+// 26.4	2026-12-17T01:13:19.297488509	morevillagers-global/Tags for minecraft:worldgen/structure
 67de4047e1e3aab40c5318c5cb39d89e58e90fce data/morevillagers/tags/worldgen/structure/on_bastion_remnant_explorer_maps.json
 896efc85d20c07f3cbc8091e7d861aaa16c90a27 data/morevillagers/tags/worldgen/structure/on_end_city_explorer_maps.json
 10b1898acda29c4c4a22d0c8f51524c06baf697f data/morevillagers/tags/worldgen/structure/on_fortress_explorer_maps.json
