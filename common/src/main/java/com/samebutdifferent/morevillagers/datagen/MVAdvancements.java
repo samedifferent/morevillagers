@@ -27,6 +27,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
@@ -89,15 +90,16 @@ public class MVAdvancements {
 
         workstations("first_workstation_get", "root", Items.STONECUTTER, false);
         workstations("all_workstations_get", "first_workstation_get", Items.SMITHING_TABLE, true);
-        villages("first_village", "root", Items.MAP, false, 25);
-        villages("all_villages", "first_village", Items.FILLED_MAP, true, 200);
-        Advancement.Builder cats = display("tame_cat", "first_village", Items.COD, false, false, 20)
-            .requirements(AdvancementRequirements.Strategy.OR);
+        save("first_village", display("first_village", "root", Items.MAP, false, false, 25)
+            .addCriterion("village", PlayerTrigger.TriggerInstance.located(anyVillage())));
+        Advancement.Builder allVillages = display("all_villages", "first_village", Items.FILLED_MAP, true, false, 200);
         for (String village : VILLAGES) {
-            cats.addCriterion(village, TameAnimalTrigger.TriggerInstance.tamedAnimal(EntityPredicate.Builder.entity()
-                .of(entities, EntityTypes.CAT).located(village(village))));
+            allVillages.addCriterion(village, PlayerTrigger.TriggerInstance.located(village(village)));
         }
-        save("tame_cat", cats);
+        save("all_villages", allVillages);
+        save("tame_cat", display("tame_cat", "first_village", Items.COD, false, false, 20)
+            .addCriterion("village", TameAnimalTrigger.TriggerInstance.tamedAnimal(EntityPredicate.Builder.entity()
+                .of(entities, EntityTypes.CAT).located(anyVillage()))));
         save("kill_villager", display("kill_villager", "root", Items.IRON_SWORD, false, true, 5)
             .addCriterion("killedvillager", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entities, EntityTypes.VILLAGER))));
         save("kill_babyvillager", display("kill_babyvillager", "kill_villager", Items.IRON_AXE, false, true, 10)
@@ -105,11 +107,8 @@ public class MVAdvancements {
                 .of(entities, EntityTypes.VILLAGER).flags(EntityFlagsPredicate.Builder.flags().setIsBaby(true)))));
     }
 
-    private void villages(String name, String parent, Item icon, boolean all, int experience) {
-        Advancement.Builder advancement = display(name, parent, icon, all, false, experience);
-        if (!all) advancement.requirements(AdvancementRequirements.Strategy.OR);
-        for (String village : VILLAGES) advancement.addCriterion(village, PlayerTrigger.TriggerInstance.located(village(village)));
-        save(name, advancement);
+    private LocationPredicate.Builder anyVillage() {
+        return LocationPredicate.Builder.location().setStructures(structures.getOrThrow(StructureTags.VILLAGE));
     }
 
     private LocationPredicate.Builder village(String type) {

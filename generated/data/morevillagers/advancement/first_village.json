@@ -1,70 +1,14 @@
 {
   "parent": "morevillagers:root",
   "criteria": {
-    "desert": {
+    "village": {
       "conditions": {
         "player": {
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
             "minecraft:location": {
-              "structures": "minecraft:village_desert"
-            }
-          }
-        }
-      },
-      "trigger": "minecraft:location"
-    },
-    "plains": {
-      "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:location": {
-              "structures": "minecraft:village_plains"
-            }
-          }
-        }
-      },
-      "trigger": "minecraft:location"
-    },
-    "savanna": {
-      "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:location": {
-              "structures": "minecraft:village_savanna"
-            }
-          }
-        }
-      },
-      "trigger": "minecraft:location"
-    },
-    "snowy": {
-      "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:location": {
-              "structures": "minecraft:village_snowy"
-            }
-          }
-        }
-      },
-      "trigger": "minecraft:location"
-    },
-    "taiga": {
-      "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:location": {
-              "structures": "minecraft:village_taiga"
+              "structures": "#minecraft:village"
             }
           }
         }
@@ -85,11 +29,7 @@
   },
   "requirements": [
     [
-      "plains",
-      "desert",
-      "savanna",
-      "snowy",
-      "taiga"
+      "village"
     ]
   ],
   "rewards": {
