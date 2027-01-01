@@ -1,11 +1,11 @@
-// 26.4	2026-12-17T01:13:19.297654565	morevillagers-global/Registries for Reloadable (morevillagers[0]): [morevillagers]
+// 26.4	2027-01-01T10:06:47.3863458	morevillagers-global/Registries for Reloadable (morevillagers[0]): [morevillagers]
 367dbb5a11d7ff1c93488ef57549e74af9962e17 data/morevillagers/advancement/all_professions_traded.json
 556e7082ae8809287a350b7fa7ff5417ca8f78da data/morevillagers/advancement/all_villages.json
 1e85e62204adbff95dafd1a86da79b962b0ca12a data/morevillagers/advancement/all_workstations_get.json
 ac0024a14818ecf892911808febbce5b21dcdf8a data/morevillagers/advancement/buy_map.json
 889e10cf36fe299ca9bfd173f147020ca809dfde data/morevillagers/advancement/end_trade.json
 bc75172821e944859db35a0e30a8210610891264 data/morevillagers/advancement/first_trade.json
-cae6e4ae0813fbe8f74d4b4af310217b9dd1434c data/morevillagers/advancement/first_village.json
+34f157b469e8cf977c13a378ca6a5be3d3834547 data/morevillagers/advancement/first_village.json
 d60db60ab7d8fe1e90624e953a6d260b1381e2d3 data/morevillagers/advancement/first_workstation_get.json
 c946cbfa19eb7e4fe4c644dc1cbb54af36615144 data/morevillagers/advancement/kill_babyvillager.json
 366897fd526069c34e05a3bfff8c229bdb57bad6 data/morevillagers/advancement/kill_villager.json
@@ -22,7 +22,7 @@ b130fec3aac74d140a588a86ef6663bcaffef07d data/morevillagers/advancement/recipes/
 b75a6853994d055165f2d370ff50559ab92b1805 data/morevillagers/advancement/recipes/purpur_altar.json
 65a0baf15902b81780b1c0d26c35c98ad46ea830 data/morevillagers/advancement/recipes/woodworking_table.json
 673798b88c734718c57ab8dc145a6ce6036726b1 data/morevillagers/advancement/root.json
-40d2da620e47aaa21f4db0f7e78440a1b83dac60 data/morevillagers/advancement/tame_cat.json
+24e557d22a8b2e3767c42d8c8adf6fde7c5b76d9 data/morevillagers/advancement/tame_cat.json
 b784bd70c380dd22fa76ccce39874ea8b3dd90da data/morevillagers/loot_table/blocks/blueprint_table.json
 1eaf852f8fef7d8ce8f981c73947c61b4abaaca5 data/morevillagers/loot_table/blocks/decayed_workbench.json
 fca4495d23afbb63bf8ef1552148a2bf652f1b5b data/morevillagers/loot_table/blocks/gardening_table.json
